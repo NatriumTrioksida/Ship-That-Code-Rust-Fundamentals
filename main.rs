@@ -8,7 +8,7 @@ fn main() {
         .map(|s| s.parse().unwrap())
         .collect();
     // Find and print the maximum.
-    let mut max = i64::MIN;
+    let mut max = std::i64::MIN;
     for i in &nums {
         if *i > max {
             max = *i;
