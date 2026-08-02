@@ -2,7 +2,8 @@ use std::io::{self, BufRead};
 
 fn main() {
     let stdin = io::stdin();
-    let line = stdin.lock().lines().next().unwrap().unwrap();
-    // Print the uppercase version.
-    println!("{}", line.to_uppercase());
+    let mut iter = stdin.lock().lines();
+    let name = iter.next().unwrap().unwrap();
+    let age: i32 = iter.next().unwrap().unwrap().trim().parse().unwrap();
+    println!("Hi, {name}! You are {age} years old.");
 }
