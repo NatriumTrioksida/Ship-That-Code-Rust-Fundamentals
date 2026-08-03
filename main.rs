@@ -1,13 +1,29 @@
-use std::io::{self, BufRead};
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Point {
+    fn distance_sq(&self, other: &Point) -> i32 {
+        (other.x - self.x).pow(2) + (other.y - self.y).pow(2)
+    }
+}
 
 fn main() {
-    let stdin = io::stdin();
-    let line = stdin.lock().lines().next().unwrap().unwrap();
-    let nums: Vec<i64> = line
-        .split_whitespace()
-        .map(|s| s.parse().unwrap())
+    let lines: Vec<i32> = (0..4)
+        .map(|_| {
+            let mut s = String::new();
+            std::io::stdin().read_line(&mut s).unwrap();
+            s.trim().parse().unwrap()
+        })
         .collect();
-    // Filter to evens, square, sum, and print.
-    let result: i64 = nums.iter().filter(|n| *n % 2 == 0).map(|n| *n * *n).sum();
-    println!("{}", result);
+    let a = Point {
+        x: lines[0],
+        y: lines[1],
+    };
+    let b = Point {
+        x: lines[2],
+        y: lines[3],
+    };
+    println!("{}", a.distance_sq(&b));
 }
